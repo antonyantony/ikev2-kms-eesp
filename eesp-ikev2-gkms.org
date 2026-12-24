@@ -4,15 +4,15 @@
 #+OPTIONS: prop:nil title:t toc:t \n:nil ::t |:t ^:{} -:t *:t ':nil
 
 #+RFC_CATEGORY: std
-#+RFC_NAME: draft-antony-ipsecme-ikev2-group-key-distribution
-#+RFC_VERSION: 01
+#+RFC_NAME: draft-antony-ipsecme-eesp-group-key-distribution
+#+RFC_VERSION: 00
 #+RFC_IPR: trust200902
 #+RFC_STREAM: IETF
 #+RFC_XML_VERSION: 3
 #+RFC_CONSENSUS: true
 
-#+TITLE: IKEv2 Group-Assisted Pairwise Key Establishment
-#+RFC_SHORT_TITLE: IKEv2 Group-Assisted Key Establishment
+#+TITLE: IKEv2 Group-Assisted Pairwise Key Establishment for Enhanced ESP (EESP)
+#+RFC_SHORT_TITLE: Group-Assisted Keying for EESP
 #+AUTHOR: Antony Antony
 #+EMAIL: antony.antony@secunet.com
 #+AFFILIATION: secunet Security Networks AG
@@ -24,25 +24,25 @@
 
 #+begin_abstract
 This document specifies a method for deriving and distributing IPsec
-Encapsulating Security Payload (ESP) keys within large groups using an
+Enhanced Encapsulating Security Payload (EESP) keys within large groups using an
 extension to Internet Key Exchange Protocol Version 2 (IKEv2).  A Group
 Key Management Server (GKMS) acts as a trusted authority that
 authenticates nodes, distributes group state, and coordinates pairwise
 key derivation.  The GKMS holds a group key that is distributed to all
 current group members and also relays key-exchange messages between
-pairs of nodes so they can derive a unique ESP traffic key from a
-Diffie-Hellman (DH) exchange.  The final ESP traffic keying material
+pairs of nodes so they can derive a unique EESP traffic key from a
+Diffie-Hellman (DH) exchange.  The final EESP traffic keying material
 for each pair is derived using HKDF [[RFC5869]] with the DH shared
 secret as the input keying material, the group key as the HKDF salt,
 and peer SPIs and nonces as context.  Only the two communicating nodes
-know both inputs, so only they can derive the resulting ESP keys.  This approach
+know both inputs, so only they can derive the resulting EESP keys.  This approach
 reduces the number of IKEv2 control-plane states on each node to O(1)
 relative to group size, supports dynamic group membership, and allows
 the GKMS to coordinate certain control-plane operations such as
 Security Association (SA) deletion and rekeying.
 #+end_abstract
 
-#+RFC_KEYWORDS: ("IPsec" "ESP" "IKEv2")
+#+RFC_KEYWORDS: ("IPsec" "EESP" "IKEv2")
 
 * Introduction
 
